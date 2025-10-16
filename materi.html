@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Tutorial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .presentation-container {
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            padding: 60px;
+            min-height: 600px;
+        }
+
+        .slide.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+
+        p,
+        li {
+            color: #333;
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            margin-left: 30px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.3em;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #e83e8c;
+            font-family: 'Courier New', monospace;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: #f8f9fa;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            color: #666;
+            font-size: 1em;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .center-content {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .emoji {
+            font-size: 4em;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Judul -->
+        <div class="slide active">
+            <div class="center-content">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Flask_logo.svg/375px-Flask_logo.svg.png"
+                    alt="">
+                <h1>Materi Flask</h1>
+                <p class="subtitle">Framework/Library Website Python yang Ringan dan Fleksibel</p>
+                <p style="margin-top: 40px; font-size: 1.2em; color: #666;">
+
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Pengenalan Flask -->
+        <div class="slide">
+            <h2>Apa itu Flask?</h2>
+            <p>Flask adalah framework web Python yang ringan dan fleksibel. Flask sering disebut <span
+                    class="highlight">"micro-framework"</span> karena menyediakan fitur-fitur dasar untuk pengembangan
+                web tanpa kompleksitas yang berlebihan.</p>
+
+            <h3>Fakta Menarik tentang Flask:</h3>
+            <ul>
+                <li>Dikembangkan oleh <strong>Armin Ronacher</strong> pada tahun 2010</li>
+                <li>Dibangun di atas toolkit <strong>Werkzeug WSGI</strong> dan template engine <strong>Jinja2</strong>
+                </li>
+                <li>Tidak memiliki ORM (Object Relational Mapping) bawaan, memungkinkan developer memilih database
+                    library sendiri</li>
+                <li>Sangat populer untuk membangun REST API</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Keunggulan Flask -->
+        <div class="slide">
+            <h2>Keunggulan Flask</h2>
+
+            <div class="two-column">
+                <div class="box">
+                    <h3>✨ Ringan & Sederhana</h3>
+                    <p>Flask memiliki dependensi minimal dan mudah dipelajari, cocok untuk pemula</p>
+                </div>
+
+                <div class="box">
+                    <h3>🔧 Fleksibel</h3>
+                    <p>Anda dapat dengan mudah menyesuaikan dan memperluas framework sesuai kebutuhan</p>
+                </div>
+
+                <div class="box">
+                    <h3>📦 Modular</h3>
+                    <p>Dapat digunakan dengan database apa saja (SQL/NoSQL) dan teknologi frontend lainnya</p>
+                </div>
+
+                <div class="box">
+                    <h3>🚀 Cocok untuk Proyek Kecil-Menengah</h3>
+                    <p>Ideal untuk proyek yang tidak memerlukan kompleksitas framework besar</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Pengenalan Flask -->
+        <div class="slide">
+            <h2>Fungsi Flask</h2>
+            <p>Flask berfungsi sebagai berikut:</p>
+            <ul>
+                <li>Menangani permintaan HTTP dan mengembalikan respons</li>
+                <li>Menyediakan routing untuk URL (/api, /users, /chat)</li>
+                <li>Mendukung template HTML menggunakan Jinja2</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>Fitur Flask</h2>
+            <p>Flask berfungsi sebagai berikut:</p>
+            <ul>
+                <li>Routing</li>
+                <li>Template Rendering</li>
+                <li>Request Handling</li>
+                <li>Redirecting</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>Flask Routing</h2>
+            <p>Flask routing adalah cara untuk menentukan bagaimana aplikasi web merespons permintaan untuk URL
+                tertentu.</p>
+
+            <pre>
+from flask import Flask
+app = Flask(__name__)
+
+@app.route("/home")
+def home():
+    return "Halo dunia!"
+
+@app.route("/about")
+def about():
+    return "Tentang Kami"
+
+@app.route("/contact")
+def contact():
+    return "Kontak Kami"
+
+            </pre>
+
+
+        </div>
+
+        <div class="slide">
+            <h2>Flask Template Rendering</h2>
+            <p>Flask bisa menampilkan halaman web dinamis pakai template engine Jinja2.</p>
+
+            <pre>
+from flask import render_template
+
+@app.route("/hello")
+def hello():
+    return render_template("index.html", name="John")
+            </pre>
+
+            <img src="C:\Users\hilmy\Downloads\85ab8534-e1fe-4be9-8ab9-653adc61d473.png" alt="" width="800">
+
+
+        </div>
+
+        <div class="slide">
+            <h2>Request & Response Handling</h2>
+            <p>Flask bisa menangani permintaan dan respons HTTP dengan mudah.</p>
+
+            <pre>
+from flask import request, jsonify
+
+@app.route("/kirim", methods=["POST"])
+def kirim():
+    data = request.json
+    return jsonify({"pesan": "Data diterima", "isi": data})
+
+            </pre>
+        </div>
+
+        <div class="slide">
+            <h2>Redirecting</h2>
+            <p>Flask bisa membuat pengalihan (redirect) dari halaman satu ke lainya.</p>
+
+            <pre>
+from flask import redirect, url_for
+
+@app.route("/old-url")
+def old_url():
+    return redirect(url_for("new_url"))
+
+@app.route("/new-url")
+def new_url():
+    return "Ini adalah URL baru"
+            </pre>
+        </div>
+
+        <!-- Slide 4: Flask vs Django -->
+        <!-- <div class="slide">
+            <h2>Perbandingan Flask vs Django</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aspek</th>
+                        <th>Flask</th>
+                        <th>Django</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Tipe Framework</strong></td>
+                        <td>Micro-framework</td>
+                        <td>Full-stack framework</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fleksibilitas</strong></td>
+                        <td>Sangat fleksibel</td>
+                        <td>Kurang fleksibel tapi banyak fitur bawaan</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kurva Pembelajaran</strong></td>
+                        <td>Mudah untuk pemula</td>
+                        <td>Lebih kompleks</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ORM</strong></td>
+                        <td>Opsional (SQLAlchemy)</td>
+                        <td>Built-in Django ORM</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Admin Panel</strong></td>
+                        <td>Tidak ada (perlu library)</td>
+                        <td>Built-in admin panel</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cocok untuk</strong></td>
+                        <td>API, microservices, aplikasi kecil</td>
+                        <td>Aplikasi besar dan kompleks</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div> -->
+
+        <!-- Slide 5: Instalasi Flask -->
+        <div class="slide">
+            <h2>Instalasi Flask</h2>
+
+            <h3>1. Buat Virtual Environment</h3>
+            <pre>python -m venv venv</pre>
+
+            <h3>2. Aktifkan Virtual Environment</h3>
+            <p><strong>Windows:</strong></p>
+            <pre>venv\Scripts\activate</pre>
+
+            <p><strong>Linux/macOS:</strong></p>
+            <pre>source venv/bin/activate</pre>
+
+            <h3>3. Install Flask</h3>
+            <pre>pip install flask</pre>
+
+            <div class="box" style="margin-top: 20px;">
+                <p><strong>💡 Tip:</strong> Virtual environment membantu mengisolasi dependensi proyek Anda dari sistem
+                    Python global.</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Aplikasi Flask Pertama -->
+        <div class="slide">
+            <h2>Membuat Aplikasi Flask Pertama</h2>
+
+            <p>Buat file <code>app.py</code> dengan kode berikut:</p>
+
+            <pre>from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def hello():
+    return 'Hello World!'
+
+if __name__ == '__main__':
+    app.run(debug=True)</pre>
+
+            <h3>Penjelasan Kode:</h3>
+            <ul>
+                <li><code>Flask(__name__)</code> - Membuat instance aplikasi Flask</li>
+                <li><code>@app.route('/')</code> - Decorator untuk menentukan URL route</li>
+                <li><code>def hello()</code> - Function yang akan dijalankan ketika route diakses</li>
+                <li><code>app.run(debug=True)</code> - Menjalankan server dengan mode debug</li>
+            </ul>
+        </div>
+
+        <!-- Slide 7: Menjalankan Aplikasi -->
+        <div class="slide">
+            <h2>Menjalankan Aplikasi Flask</h2>
+
+            <h3>Cara 1: Menggunakan Python</h3>
+            <pre>python app.py</pre>
+
+            <h3>Cara 2: Menggunakan Flask CLI</h3>
+            <pre>flask run</pre>
+
+            <h3>Mengubah Port dan Host</h3>
+            <pre>app.run(host='0.0.0.0', port=8080, debug=True)</pre>
+
+            <div class="box" style="margin-top: 20px;">
+                <p><strong>📌 Catatan:</strong></p>
+                <ul style="margin: 10px 0 0 20px;">
+                    <li>Secara default, Flask berjalan di <code>http://127.0.0.1:5000</code></li>
+                    <li>Mode debug akan otomatis me-reload aplikasi saat kode berubah</li>
+                    <li>Jangan gunakan <code>debug=True</code> di production!</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 8: Routing di Flask -->
+        <div class="slide">
+            <h2>Routing di Flask</h2>
+
+            <p>Routing adalah proses menghubungkan URL dengan function tertentu.</p>
+
+            <h3>Contoh Routing Sederhana:</h3>
+            <pre>@app.route('/home')
+def home():
+    return 'Ini Halaman Home'
+
+@app.route('/about')
+def about():
+    return 'Ini Halaman About'</pre>
+
+            <h3>Dynamic Routing dengan Variable:</h3>
+            <pre>@app.route('/user/&lt;username&gt;')
+def show_user(username):
+    return f'Halo, {username}!'
+
+@app.route('/post/&lt;int:post_id&gt;')
+def show_post(post_id):
+    return f'Post ID: {post_id}'</pre>
+
+            <p><strong>Tipe Variable:</strong> <code>&lt;string&gt;</code>, <code>&lt;int&gt;</code>,
+                <code>&lt;float&gt;</code>, <code>&lt;path&gt;</code>
+            </p>
+        </div>
+
+        <!-- Slide 9: HTTP Methods -->
+        <div class="slide">
+            <h2>HTTP Methods di Flask</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Fungsi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>GET</strong></td>
+                        <td>Mengambil data dari server</td>
+                    </tr>
+                    <tr>
+                        <td><strong>POST</strong></td>
+                        <td>Mengirim data ke server</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PUT</strong></td>
+                        <td>Memperbarui seluruh data</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PATCH</strong></td>
+                        <td>Memperbarui sebagian data</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DELETE</strong></td>
+                        <td>Menghapus data</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Contoh Penggunaan:</h3>
+            <pre>@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form['username']
+        return f'Login sebagai {username}'
+    return 'Form Login'</pre>
+        </div>
+
+        <!-- Slide 10: Templates dengan Jinja2 -->
+        <div class="slide">
+            <h2>Rendering Templates</h2>
+
+            <p>Flask menggunakan <strong>Jinja2</strong> sebagai template engine untuk membuat halaman HTML dinamis.</p>
+
+            <h3>Struktur Folder:</h3>
+            <pre>project/
+  ├── app.py
+  └── templates/
+      └── index.html</pre>
+
+            <h3>Contoh di app.py:</h3>
+            <pre>from flask import render_template
+
+@app.route('/welcome/&lt;name&gt;')
+def welcome(name):
+    return render_template('welcome.html', name=name)</pre>
+
+            <h3>File welcome.html:</h3>
+            <pre>&lt;h1&gt;Selamat Datang, {{ name }}!&lt;/h1&gt;</pre>
+        </div>
+
+        <!-- Slide 11: Template Inheritance -->
+        <div class="slide">
+            <h2>Template Inheritance</h2>
+
+            <p>Template inheritance memungkinkan kita membuat template dasar dan menggunakannya kembali.</p>
+
+            <h3>File base.html:</h3>
+            <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;{% block title %}{% endblock %}&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    {% block content %}{% endblock %}
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+            <h3>File home.html:</h3>
+            <pre>{% extends 'base.html' %}
+
+{% block title %}Halaman Home{% endblock %}
+
+{% block content %}
+    &lt;h1&gt;Selamat Datang!&lt;/h1&gt;
+{% endblock %}</pre>
+        </div>
+
+        <!-- Slide 12: Static Files -->
+        <div class="slide">
+            <h2>Mengelola Static Files</h2>
+
+            <p>Static files seperti CSS, JavaScript, dan gambar disimpan di folder <code>static/</code></p>
+
+            <h3>Struktur Folder:</h3>
+            <pre>project/
+  ├── app.py
+  ├── templates/
+  └── static/
+      ├── css/
+      ├── js/
+      └── images/</pre>
+
+            <h3>Menggunakan Static Files di Template:</h3>
+            <pre>&lt;link rel="stylesheet" 
+      href="{{ url_for('static', filename='css/style.css') }}"&gt;
+
+&lt;script src="{{ url_for('static', filename='js/app.js') }}"&gt;&lt;/script&gt;
+
+&lt;img src="{{ url_for('static', filename='images/logo.png') }}"&gt;</pre>
+        </div>
+
+        <!-- Slide 13: Forms dan Request -->
+        <div class="slide">
+            <h2>Menangani Forms</h2>
+
+            <h3>HTML Form:</h3>
+            <pre>&lt;form method="POST" action="/submit"&gt;
+    &lt;input type="text" name="username"&gt;
+    &lt;input type="password" name="password"&gt;
+    &lt;button type="submit"&gt;Login&lt;/button&gt;
+&lt;/form&gt;</pre>
+
+            <h3>Menangani di Flask:</h3>
+            <pre>from flask import request
+
+@app.route('/submit', methods=['POST'])
+def submit():
+    username = request.form.get('username')
+    password = request.form.get('password')
+    return f'Username: {username}'</pre>
+
+            <div class="box" style="margin-top: 20px;">
+                <p><strong>💡 Tips:</strong></p>
+                <ul style="margin: 10px 0 0 20px;">
+                    <li><code>request.form</code> - untuk data POST</li>
+                    <li><code>request.args</code> - untuk data GET (query parameters)</li>
+                    <li><code>request.json</code> - untuk data JSON</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 14: Redirect dan URL Building -->
+        <div class="slide">
+            <h2>Redirect dan URL Building</h2>
+
+            <h3>Redirect ke URL lain:</h3>
+            <pre>from flask import redirect, url_for
+
+@app.route('/old-page')
+def old_page():
+    return redirect('/new-page')
+
+@app.route('/admin')
+def admin():
+    return redirect(url_for('dashboard'))</pre>
+
+            <h3>URL Building dengan url_for():</h3>
+            <pre>@app.route('/user/&lt;username&gt;')
+def profile(username):
+    return f'Profile: {username}'
+
+# Menggunakan url_for
+url = url_for('profile', username='john')
+# Hasil: /user/john</pre>
+
+            <p><strong>Keuntungan url_for():</strong> URL otomatis update jika route berubah</p>
+        </div>
+
+
+        <!-- Slide 38: Terima Kasih -->
+        <div class="slide">
+            <div class="center-content">
+                <div class="emoji">🎉</div>
+                <h1>Terima Kasih!</h1>
+                <p class="subtitle">Selamat Belajar Flask!</p>
+
+                <div style="margin-top: 50px;">
+                    <p style="font-size: 1.2em; color: #666;">
+                        "The best way to learn is by doing."
+                    </p>
+                    <p style="margin-top: 20px; font-size: 1.1em; color: #888;">
+                        Mulai buat proyek Flask Anda sekarang!
+                    </p>
+                </div>
+
+                <div style="margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                    <p style="font-size: 0.95em; color: #666;">
+                        📖 Sumber: GeeksforGeeks Flask Tutorial<br>
+                        🌐 Flask: flask.palletsprojects.com
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button id="prevBtn" onclick="changeSlide(-1)">← Sebelumnya</button>
+            <span class="slide-counter">
+                <span id="currentSlide">1</span> / <span id="totalSlides">38</span>
+            </span>
+            <button id="nextBtn" onclick="changeSlide(1)">Selanjutnya →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const currentSlideSpan = document.getElementById('currentSlide');
+        const totalSlidesSpan = document.getElementById('totalSlides');
+
+        totalSlidesSpan.textContent = totalSlides;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+
+            if (n >= slides.length) {
+                currentSlide = slides.length - 1;
+            } else if (n < 0) {
+                currentSlide = 0;
+            } else {
+                currentSlide = n;
+            }
+
+            slides[currentSlide].classList.add('active');
+            currentSlideSpan.textContent = currentSlide + 1;
+
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+
+</html>
